@@ -1,7 +1,7 @@
 # TKT-003 — Buat pelanggan dan layanan kiloan
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan.
+- Status: DONE
+- Penanggung jawab: Implementasi/bahan teknis Codex; review, identitas, dan pekerjaan anggota tetap tanggung jawab tim.
 - Prasyarat: [TKT-002](002-aturan-dan-rancangan.md).
 
 ## Tujuan
@@ -14,24 +14,26 @@ Di `src/main/java/id/ac/laundry/model/`: `Pelanggan.java`, `LayananLaundry.java`
 
 ## Pekerjaan
 
-- [ ] Buat `Pelanggan` dengan field private dan validasi yang disepakati. Nomor telepon tetap berupa teks agar awalan nol tidak hilang.
-- [ ] Buat `LayananLaundry` sebagai abstract class dengan state bersama dan kontrak perhitungan yang jelas.
-- [ ] Buat `LayananKiloan` sebagai turunan dan implementasikan perhitungan sesuai keputusan tim.
-- [ ] Gunakan `BigDecimal` untuk berat pecahan; tentukan pembulatan secara eksplisit.
-- [ ] Tolak input tidak valid pada domain, termasuk bila dipanggil tanpa GUI.
-- [ ] Gunakan exception standar yang sesuai; custom exception tidak wajib.
-- [ ] Tambahkan test pelanggan valid/tidak valid, tarif tidak valid, berat nol/negatif, serta berat bulat dan pecahan.
+- [x] Buat `Pelanggan` dengan field private dan validasi yang disepakati. Nomor telepon tetap berupa teks agar awalan nol tidak hilang.
+- [x] Buat `LayananLaundry` sebagai abstract class dengan state bersama dan kontrak perhitungan yang jelas.
+- [x] Buat `LayananKiloan` sebagai turunan dan implementasikan perhitungan sesuai keputusan tim.
+- [x] Gunakan `BigDecimal` untuk berat pecahan; tentukan pembulatan secara eksplisit.
+- [x] Tolak input tidak valid pada domain, termasuk bila dipanggil tanpa GUI.
+- [x] Gunakan exception standar yang sesuai; custom exception tidak wajib.
+- [x] Tambahkan test pelanggan valid/tidak valid, tarif tidak valid, berat nol/negatif, serta berat bulat dan pecahan.
 
 ## Kriteria selesai
 
-- [ ] Dengan tarif contoh Rp7.000/kg, 3 kg menghasilkan Rp21.000.
-- [ ] Hasil berat pecahan sesuai aturan pembulatan pada TKT-002.
-- [ ] Data wajib tidak dapat diubah menjadi keadaan tidak valid melalui API class.
-- [ ] Semua test lulus dan model tidak mengimpor JavaFX.
+- [x] Dengan tarif contoh Rp7.000/kg, 3 kg menghasilkan Rp21.000.
+- [x] Hasil berat pecahan sesuai aturan pembulatan pada TKT-002.
+- [x] Data wajib tidak dapat diubah menjadi keadaan tidak valid melalui API class.
+- [x] Semua test lulus dan model tidak mengimpor JavaFX.
 
 ## Bukti verifikasi
 
-Belum diisi. Catat perintah test dan hasilnya; jelaskan satu contoh encapsulation dan override yang dibuat.
+PelangganTest dan LayananKiloanTest lulus. Contoh: 3 kg × Rp7.000 = Rp21.000; 1,25 kg = Rp8.750; Rp7.001 × 1,5 kg dibulatkan menjadi Rp10.502. Field private final dan constructor tervalidasi menunjukkan encapsulation. Override dipanggil melalui LayananLaundry.
+
+Lihat [catatan verifikasi](../verifikasi.md) untuk hasil dan batas pemeriksaan.
 
 ## Batas tiket
 

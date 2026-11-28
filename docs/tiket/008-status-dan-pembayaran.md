@@ -1,7 +1,7 @@
 # TKT-008 — Terapkan status pesanan dan pembayaran
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan.
+- Status: DONE
+- Penanggung jawab: Implementasi/bahan teknis Codex; review, identitas, dan pekerjaan anggota tetap tanggung jawab tim.
 - Prasyarat: [TKT-007](007-pelanggan-dan-pencarian.md).
 
 ## Tujuan
@@ -14,24 +14,26 @@ Pesanan hanya berpindah status dan menerima pembayaran sesuai aturan bisnis yang
 
 ## Pekerjaan
 
-- [ ] Representasikan status proses dengan enum; enum ini tidak menggantikan kebutuhan minimal enam class domain.
-- [ ] Sediakan method tindakan yang menjaga perpindahan sah, bukan setter status bebas.
-- [ ] Buat pembayaran sederhana sesuai aturan TKT-002 dan kaitkan dengan pesanan.
-- [ ] Pisahkan informasi pembayaran dari proses pencucian.
-- [ ] Cegah pembayaran berulang, nominal tidak valid, dan pengambilan yang melanggar aturan.
-- [ ] Bila tindakan gagal, pertahankan status, total, dan catatan pembayaran sebelumnya.
-- [ ] Tambahkan test transisi sah/tidak sah, nominal salah, pembayaran berulang, dan penyelesaian pesanan.
+- [x] Representasikan status proses dengan enum; enum ini tidak menggantikan kebutuhan minimal enam class domain.
+- [x] Sediakan method tindakan yang menjaga perpindahan sah, bukan setter status bebas.
+- [x] Buat pembayaran sederhana sesuai aturan TKT-002 dan kaitkan dengan pesanan.
+- [x] Pisahkan informasi pembayaran dari proses pencucian.
+- [x] Cegah pembayaran berulang, nominal tidak valid, dan pengambilan yang melanggar aturan.
+- [x] Bila tindakan gagal, pertahankan status, total, dan catatan pembayaran sebelumnya.
+- [x] Tambahkan test transisi sah/tidak sah, nominal salah, pembayaran berulang, dan penyelesaian pesanan.
 
 ## Kriteria selesai
 
-- [ ] Alur diterima sampai selesai dapat dijalankan melalui API domain sesuai keputusan tim.
-- [ ] Input atau tindakan tidak sah ditolak dengan error yang dapat ditampilkan GUI.
-- [ ] Setiap kegagalan yang diuji tidak meninggalkan objek dalam keadaan setengah berubah.
-- [ ] Semua test model dan service yang relevan lulus.
+- [x] Alur diterima sampai selesai dapat dijalankan melalui API domain sesuai keputusan tim.
+- [x] Input atau tindakan tidak sah ditolak dengan error yang dapat ditampilkan GUI.
+- [x] Setiap kegagalan yang diuji tidak meninggalkan objek dalam keadaan setengah berubah.
+- [x] Semua test model dan service yang relevan lulus.
 
 ## Bukti verifikasi
 
-Belum diisi. Catat aturan transisi dan pembayaran yang diuji, termasuk contoh penolakan dan state setelah gagal.
+PesananLaundryTest dan PengelolaLaundryTest menguji urutan sah, lompatan status, pelunasan di awal, nominal kurang/lebih/nol, pembayaran berulang, pengambilan belum lunas, dan state lama setelah gagal. GUI menyelesaikan pesanan hanya setelah siap dan lunas.
+
+Lihat [catatan verifikasi](../verifikasi.md) untuk hasil dan batas pemeriksaan.
 
 ## Batas tiket
 

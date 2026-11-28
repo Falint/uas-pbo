@@ -4,7 +4,7 @@
 
 Bangun aplikasi desktop laundry untuk satu toko. Kerjakan satu alur kecil sampai bisa diuji dan dipakai melalui GUI, kemudian tambah alur berikutnya. Jangan menunggu semua class selesai sebelum menghubungkan GUI.
 
-Kamu menulis implementasi. Supervisor membantu memperjelas rancangan, meninjau kode dan test, serta menjelaskan masalah. Saat meminta review, sertakan perubahan, hasil test, dan bagian yang belum dipahami. Seluruh anggota harus bisa menjelaskan seluruh proyek.
+Implementasi penuh disiapkan pada branch `uas/codex` atas permintaan pengguna. Gunakan alur ini untuk mempelajari dan meninjau kode secara bertahap. Bukti pelaksanaan berada pada [tiket](docs/tiket/README.md), [laporan](docs/laporan.md), dan [hasil verifikasi](docs/verifikasi.md). Seluruh anggota tetap harus bisa menjelaskan seluruh proyek.
 
 Dokumen ini membedakan tiga hal:
 

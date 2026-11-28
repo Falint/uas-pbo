@@ -1,7 +1,7 @@
 # TKT-013 — Siapkan presentasi dan kumpulkan proyek
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan; semua anggota wajib terlibat.
+- Status: DOING
+- Penanggung jawab: Implementasi/bahan teknis Codex; review, identitas, dan pekerjaan anggota tetap tanggung jawab tim.
 - Prasyarat: [TKT-012](012-laporan-dan-diagram.md).
 
 ## Tujuan
@@ -14,14 +14,14 @@ Source code lengkap, laporan final, slide, dan video presentasi yang melibatkan 
 
 ## Pekerjaan
 
-- [ ] Susun slide: masalah, alur pengguna, diagram, bukti OOP/SOLID, demo, pembagian tugas, dan hasil uji.
+- [x] Susun slide: masalah, alur pengguna, diagram, bukti OOP/SOLID, demo, pembagian tugas, dan hasil uji.
 - [ ] Bagi penjelasan agar semua anggota tampil dan berbicara dalam video.
-- [ ] Siapkan data demo yang tidak mengandung data pribadi pelanggan nyata.
-- [ ] Demo dua jenis layanan, perhitungan total, perubahan status, pembayaran, error input, dan data sesudah restart.
+- [x] Siapkan data demo yang tidak mengandung data pribadi pelanggan nyata.
+- [x] Demo dua jenis layanan, perhitungan total, perubahan status, pembayaran, error input, dan data sesudah restart.
 - [ ] Minta anggota menjelaskan bagian yang tidak ditulisnya; ulangi bagian yang belum dipahami.
 - [ ] Periksa video: suara jelas, tampilan terbaca, seluruh anggota terlibat, dan file dapat diputar.
-- [ ] Pastikan source mencakup `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn`, source, test, dan petunjuk menjalankan.
-- [ ] Gunakan hasil verifikasi TKT-011; bila kode berubah, ulangi pemeriksaan yang terdampak.
+- [x] Pastikan source mencakup `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn`, source, test, dan petunjuk menjalankan.
+- [x] Gunakan hasil verifikasi TKT-011; bila kode berubah, ulangi pemeriksaan yang terdampak.
 - [ ] Periksa source, laporan, slide, dan video sebelum mengunggah ke LeADS.
 - [ ] Kumpulkan sebelum **18 Desember 2026 pukul 23.59 WIB** dan simpan bukti pengumpulan.
 
@@ -34,7 +34,9 @@ Source code lengkap, laporan final, slide, dan video presentasi yang melibatkan 
 
 ## Bukti verifikasi dan pengumpulan
 
-Belum diisi. Catat nama artefak final, anggota yang memeriksa, waktu pengumpulan, dan lokasi bukti penerimaan. Jangan mengisi berhasil sebelum unggahan benar-benar diterima.
+Tersedia ../presentasi.html (12 slide dengan keyboard/print), ../naskah-demo.md, ../data-demo.json, serta source/test/README/wrapper. Belum ada video anggota, persetujuan tim, unggahan LeADS, atau bukti penerimaan. Jangan menandai tiket selesai sebelum pekerjaan manusia tersebut dilakukan.
+
+Lihat [catatan verifikasi](../verifikasi.md) untuk hasil dan batas pemeriksaan.
 
 ## Batas tiket
 

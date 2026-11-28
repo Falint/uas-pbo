@@ -13,7 +13,7 @@ Petunjuk menjalankan aplikasi ada di [README proyek](../../README.md). Gambaran 
 5. Ubah menjadi `REVIEW` dan minta review dengan menyebut ID tiket, perubahan, dan bagian yang belum dipahami.
 6. Setelah kriteria selesai terpenuhi dan hasil review ditangani, ubah menjadi `DONE`.
 
-Gunakan `BLOCKED` bila ada hambatan nyata dan tulis penyebabnya. Status dalam masing-masing file tiket menjadi sumber kebenaran; tabel indeks tidak menyimpan salinan status. Semua tiket dimulai sebagai `TODO` karena belum ada verifikasi penyelesaian tiket.
+Gunakan `BLOCKED` bila ada hambatan nyata dan tulis penyebabnya. Status dalam masing-masing file tiket menjadi sumber kebenaran; tabel indeks tidak menyimpan salinan status. Status awal tiket adalah `TODO`. Implementasi teknis kini tersedia pada branch `uas/codex`; status dan bukti aktual berada pada masing-masing tiket. `REVIEW` menandakan peninjauan atau verifikasi anggota yang belum dikonfirmasi; video dan pengumpulan tetap dicatat belum selesai. Prasyarat teknis dikerjakan berurutan, sementara pemeriksaan manusia tetap terbuka.
 
 ## Urutan pengerjaan
 
@@ -43,7 +43,7 @@ Login, multi-cabang, stok bahan, WhatsApp, payment gateway, dashboard analitik, 
 
 ## Rencana struktur file
 
-Struktur berikut adalah arah penempatan. Selain scaffold yang disebut pada TKT-001, file-file ini belum dibuat. Jangan membuat package, class kosong, atau interface sebelum tiketnya membutuhkan.
+Struktur berikut adalah arah penempatan. File model, service, penyimpanan, UI, dan test telah dibuat sesuai kebutuhan tiket. Struktur akhir juga memiliki DataLaundry, TampilanUtama, InputJumlah, dan CSS. Jangan menambah class/interface tanpa tanggung jawab nyata.
 
 ```text
 src/main/java/id/ac/laundry/

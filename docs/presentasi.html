@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentasi UAS PBO — Manajemen Laundry</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #111b2a; color: #eef4fa; font: 20px/1.5 system-ui, sans-serif; }
+    main { max-width: 1200px; margin: auto; padding: 40px 48px 100px; }
+    .slide { display: none; min-height: 70vh; }
+    .slide.active { display: block; }
+    h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.1; margin: 50px 0 24px; }
+    h2 { font-size: 38px; line-height: 1.2; margin: 0 0 28px; }
+    h3 { color: #5bafe5; font-size: 22px; }
+    p, li { max-width: 80ch; }
+    li { margin-bottom: 12px; }
+    a { color: #85c9f6; }
+    .muted { color: #9fb0c4; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    table { width: 100%; border-collapse: collapse; font-size: 18px; }
+    th, td { padding: 12px; border-bottom: 1px solid #33455b; text-align: left; }
+    th { color: #85c9f6; }
+    pre { background: #1c293b; padding: 24px; overflow: auto; font-size: 18px; }
+    .diagram { width: 100%; max-height: 55vh; background: white; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    figure { margin: 0; }
+    figure img { width: 100%; max-height: 52vh; object-fit: contain; object-position: top; }
+    figcaption { margin-top: 8px; font-size: 16px; color: #9fb0c4; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1c293b; border-top: 1px solid #33455b; padding: 14px 24px; display: flex; gap: 16px; align-items: center; justify-content: center; }
+    button { padding: 10px 18px; border: 1px solid #5bafe5; border-radius: 5px; background: transparent; color: #eef4fa; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .4; cursor: default; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #85c9f6; outline-offset: 3px; }
+    @media (max-width: 750px) { main { padding: 24px 20px 110px; } .columns, .gallery { grid-template-columns: 1fr; } h2 { font-size: 30px; } nav { font-size: 15px; } }
+    @page { size: A4 landscape; margin: 10mm; }
+    @media print {
+      body { background: white; color: #111; font-size: 16px; }
+      main { max-width: none; padding: 0; }
+      .slide, .slide.active { display: block; min-height: 185mm; break-after: page; break-inside: avoid; }
+      .slide:last-child { break-after: auto; }
+      nav { display: none; }
+      h1 { font-size: 48px; } h2 { font-size: 30px; } h3, a, th { color: #245477; }
+      .muted, figcaption { color: #444; }
+      pre { background: #eee; font-size: 16px; }
+      .diagram { max-height: 135mm; }
+      figure img { max-height: 135mm; }
+      th, td { padding: 7px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="slide active" aria-label="Judul">
+    <p class="muted">UAS Pemrograman Berorientasi Objek · 2026/2027</p>
+    <h1>Manajemen Laundry</h1>
+    <p>Dari penerimaan cucian sampai pengambilan, dengan aturan transaksi yang dijaga oleh objek.</p>
+    <p><strong>Anggota:</strong> isi nama dan NIM seluruh anggota sebelum presentasi.</p>
+    <p class="muted">Java 21 · JavaFX · JUnit · JSON lokal</p>
+  </section>
+  <section class="slide" aria-label="Masalah dan alur">
+    <h2>Satu transaksi, informasi tetap terhubung</h2>
+    <p>Petugas perlu mengetahui pemilik cucian, rincian layanan, biaya, status proses, dan pelunasan sebelum menyerahkan cucian.</p>
+    <ol>
+      <li>Daftarkan atau pilih pelanggan.</li>
+      <li>Tambahkan layanan kiloan dan/atau satuan.</li>
+      <li>Simpan pesanan beserta tarif yang disepakati.</li>
+      <li>Proses cucian dan tandai siap diambil.</li>
+      <li>Catat pelunasan, lalu selesaikan pengambilan.</li>
+    </ol>
+  </section>
+  <section class="slide" aria-label="Aturan transaksi">
+    <h2>Aturan yang bisa diuji</h2>
+    <table><thead><tr><th>Bagian</th><th>Aturan</th></tr></thead><tbody>
+      <tr><td>Kiloan</td><td>Rp7.000/kg, minimal 1 kg, dua digit pecahan bermakna</td></tr>
+      <tr><td>Selimut</td><td>Rp20.000/pcs, bilangan bulat positif</td></tr>
+      <tr><td>Nominal</td><td>Rupiah dalam long, HALF_UP, overflow ditolak</td></tr>
+      <tr><td>Pembayaran</td><td>Sekali, nominal tepat sebesar total</td></tr>
+      <tr><td>Pengambilan</td><td>Status siap diambil dan sudah lunas</td></tr>
+    </tbody></table>
+    <p><strong>Contoh:</strong> 1,25 kg + 2 selimut = Rp8.750 + Rp40.000 = <strong>Rp48.750</strong>.</p>
+  </section>
+  <section class="slide" aria-label="Class domain">
+    <h2>Tujuh class domain</h2>
+    <table><thead><tr><th>Class</th><th>Tanggung jawab</th></tr></thead><tbody>
+      <tr><td>Pelanggan</td><td>Identitas dan kontak yang valid</td></tr>
+      <tr><td>LayananLaundry</td><td>Abstract class dan kontrak perhitungan</td></tr>
+      <tr><td>LayananKiloan</td><td>Biaya serta aturan berat</td></tr>
+      <tr><td>LayananSatuan</td><td>Biaya serta aturan jumlah barang</td></tr>
+      <tr><td>ItemPesanan</td><td>Layanan, jumlah, dan subtotal</td></tr>
+      <tr><td>PesananLaundry</td><td>Total, status, pembayaran, tindakan yang sah</td></tr>
+      <tr><td>Pembayaran</td><td>Identitas, nominal, dan waktu pembayaran</td></tr>
+    </tbody></table>
+  </section>
+  <section class="slide" aria-label="Class diagram">
+    <h2>Relasi mengikuti kepemilikan objek</h2>
+    <a href="diagram/class-diagram.svg" target="_blank" rel="noopener"><img class="diagram" src="diagram/class-diagram.svg" alt="Class diagram domain, pengelola, penyimpanan, dan UI"></a>
+    <p>Association pelanggan–pesanan; composition item/pembayaran dalam pesanan; inheritance layanan; realisasi interface penyimpanan.</p>
+    <p class="muted">Klik diagram untuk membuka ukuran penuh. Source DOT tersedia untuk diedit.</p>
+  </section>
+  <section class="slide" aria-label="OOP berjalan">
+    <h2>Polymorphism berjalan saat item dibuat</h2>
+    <pre><code>// Di dalam ItemPesanan; tipe referensi adalah LayananLaundry.
+this.subtotal = layanan.hitungBiaya(jumlah);</code></pre>
+    <div class="columns"><div><h3>Kiloan</h3><p>Override memvalidasi berat, lalu menghitung biaya berdasarkan tarif per kg.</p></div><div><h3>Satuan</h3><p>Override menolak jumlah pecahan dan menghitung biaya berdasarkan jumlah barang.</p></div></div>
+    <p>Field private final dan collection immutable menjaga encapsulation. Tindakan pesanan menghasilkan state baru setelah validasi.</p>
+  </section>
+  <section class="slide" aria-label="SOLID">
+    <h2>SRP, OCP, dan DIP pada kode nyata</h2>
+    <h3>SRP</h3><p>Model menjaga aturan; penyimpanan mengurus file; form mengurus interaksi pengguna.</p>
+    <h3>OCP</h3><p>Item dan pesanan memakai kontrak layanan. Rumus baru tidak membutuhkan percabangan dalam pesanan.</p>
+    <h3>DIP</h3><p>Pengelola menerima PenyimpananLaundry melalui constructor. Main memilih PenyimpananFile; test dapat memberi penyimpanan yang gagal.</p>
+    <p class="muted">Katalog dan pemetaan format file tetap perlu mengenali jenis baru; OCP di sini berlaku pada rumus transaksi.</p>
+  </section>
+  <section class="slide" aria-label="GUI">
+    <h2>Tiga layar, satu pengelola bersama</h2>
+    <div class="gallery">
+      <figure><img src="gambar/pelanggan.png" alt="Layar pelanggan dengan form dan pencarian"><figcaption>Pelanggan</figcaption></figure>
+      <figure><img src="gambar/pesanan-baru.png" alt="Pesanan kiloan dan selimut senilai Rp48.750"><figcaption>Pesanan baru</figcaption></figure>
+      <figure><img src="gambar/daftar-pesanan.png" alt="Daftar dan detail pesanan selesai serta lunas"><figcaption>Daftar/detail pesanan</figcaption></figure>
+    </div>
+    <p>Handler memanggil model/service. JavaFX Task menjalankan I/O di background; tindakan dinonaktifkan selama simpan.</p>
+  </section>
+  <section class="slide" aria-label="Penyimpanan">
+    <h2>Data lama dilindungi ketika operasi gagal</h2>
+    <ol>
+      <li>Bentuk kandidat snapshot tanpa mengubah state aktif.</li>
+      <li>Tulis JSON lengkap ke temporary file pada direktori yang sama.</li>
+      <li>Ganti file secara atomik, lalu jadikan kandidat sebagai state aktif.</li>
+    </ol>
+    <p>File rusak membuat startup berhenti. Lock menolak instance kedua pada direktori yang sama. Tarif transaksi lama tetap tersimpan.</p>
+    <p><strong>Jika simpan gagal:</strong> tidak ada sukses palsu; state lama dan draft tetap ada.</p>
+  </section>
+  <section class="slide" aria-label="Pengujian">
+    <h2>Bukti melalui test dan aplikasi yang berjalan</h2>
+    <ul>
+      <li>Input valid/tidak valid, presisi, pembulatan, overflow, dan total campuran.</li>
+      <li>Status, pembayaran salah/berulang, serta state setelah gagal simpan.</li>
+      <li>JSON round-trip, data rusak, referensi hilang, ID duplikat, dan lock.</li>
+      <li>GUI opt-in: startup Main, transaksi campuran, submit berulang, gagal tulis, dan restart.</li>
+    </ul>
+    <p><a href="verifikasi.md">Catatan hasil, lingkungan, dan keterbatasan pengujian</a></p>
+    <p class="muted">Windows/macOS tidak dinyatakan sudah diuji. Anggota perlu melengkapi hasil komputer masing-masing.</p>
+  </section>
+  <section class="slide" aria-label="Demo">
+    <h2>Demonstrasi program</h2>
+    <p>Buat pelanggan Citra Demo. Tunjukkan input berat salah, lalu buat 1,25 kg dan dua selimut dengan total Rp48.750.</p>
+    <p>Simpan, proses, tandai siap, lunasi, dan selesaikan. Tutup lalu buka kembali memakai folder demo yang sama.</p>
+    <p>Tunjukkan override perhitungan, interface penyimpanan, dan test yang relevan.</p>
+    <p><a href="naskah-demo.md">Naskah demo lengkap dan pertanyaan latihan</a></p>
+  </section>
+  <section class="slide" aria-label="Evaluasi dan tugas tim">
+    <h2>Evaluasi dan pekerjaan tim berikutnya</h2>
+    <p>Alur transaksi dan penyimpanan lokal memenuhi kebutuhan satu toko dengan struktur yang dapat diuji.</p>
+    <ul>
+      <li>Isi identitas serta pembagian tugas nyata; setiap anggota menjelaskan seluruh proyek.</li>
+      <li>Tinjau laporan, periksa keyboard/layout pada komputer demo, dan catat hasil tiap OS.</li>
+      <li>Rekam seluruh anggota, ekspor artefak sesuai ketentuan dosen, lalu kumpulkan di LeADS.</li>
+    </ul>
+    <p><strong>Deadline: 18 Desember 2026, 23.59 WIB.</strong></p>
+    <p class="muted">Video, peninjauan seluruh anggota, dan bukti unggahan belum tersedia.</p>
+  </section>
+</main>
+<nav aria-label="Navigasi slide">
+  <button id="previous" type="button">Sebelumnya</button>
+  <span id="counter" role="status" aria-live="polite"></span>
+  <button id="next" type="button">Berikutnya</button>
+  <span class="muted">Panah kiri/kanan · Print untuk PDF</span>
+</nav>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const previous = document.getElementById('previous');
+  const next = document.getElementById('next');
+  let current = 0;
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, number) => {
+      slide.classList.toggle('active', number === current);
+      slide.setAttribute('aria-hidden', String(number !== current));
+    });
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    document.getElementById('counter').textContent = `${current + 1} / ${slides.length}`;
+    window.scrollTo(0, 0);
+  }
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === ' ' && event.target && event.target.tagName === 'BUTTON') return;
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); show(current + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
+    if (event.key === 'Home') { event.preventDefault(); show(0); }
+    if (event.key === 'End') { event.preventDefault(); show(slides.length - 1); }
+  });
+  show(0);
+</script>
+</body>
+</html>

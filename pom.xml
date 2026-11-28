@@ -15,9 +15,15 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <javafx.version>21.0.13.1</javafx.version>
         <junit.version>5.14.2</junit.version>
+        <laundry.data.dir>${user.home}/.manajemen-laundry</laundry.data.dir>
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.21.9</version>
+        </dependency>
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -49,6 +55,9 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>id.ac.laundry.Main</mainClass>
+                    <options>
+                        <option>-Dlaundry.data.dir=${laundry.data.dir}</option>
+                    </options>
                 </configuration>
             </plugin>
         </plugins>

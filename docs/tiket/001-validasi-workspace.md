@@ -1,7 +1,7 @@
 # TKT-001 — Validasi workspace setiap anggota
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan; setiap anggota melakukan verifikasi sendiri.
+- Status: REVIEW
+- Penanggung jawab: Implementasi/bahan teknis Codex; review, identitas, dan pekerjaan anggota tetap tanggung jawab tim.
 - Prasyarat: Tidak ada.
 
 ## Tujuan
@@ -14,9 +14,9 @@ Pastikan setiap anggota dapat menjalankan scaffold JavaFX dan test menggunakan k
 
 ## Pekerjaan
 
-- [ ] Ikuti README dan pilih JDK 21 sesuai OS serta arsitektur komputer.
-- [ ] Periksa versi Java, javac, dan JDK yang dipakai Maven Wrapper.
-- [ ] Jalankan `test` menggunakan wrapper sesuai OS.
+- [x] Ikuti README dan pilih JDK 21 sesuai OS serta arsitektur komputer.
+- [x] Periksa versi Java, javac, dan JDK yang dipakai Maven Wrapper.
+- [x] Jalankan `test` menggunakan wrapper sesuai OS.
 - [ ] Jalankan `javafx:run`, periksa jendela, lalu tutup aplikasi.
 - [ ] Jelaskan peran `Main`, Maven, JavaFX, JUnit, dan wrapper dengan kalimat sendiri.
 - [ ] Catat hasil tiap anggota. Jika gagal, sertakan error asli dan penyebab yang ditemukan.
@@ -24,12 +24,14 @@ Pastikan setiap anggota dapat menjalankan scaffold JavaFX dan test menggunakan k
 ## Kriteria selesai
 
 - [ ] Semua anggota dapat menjalankan test dan membuka/menutup jendela awal.
-- [ ] Tidak ada path JDK/SDK milik satu anggota yang ditanam di source atau `pom.xml`.
+- [x] Tidak ada path JDK/SDK milik satu anggota yang ditanam di source atau `pom.xml`.
 - [ ] Tim memahami bahwa `WorkspaceTest` hanya memeriksa ketersediaan dependency, bukan fungsi laundry atau rendering GUI.
 
 ## Bukti verifikasi
 
-Belum diisi. Catat nama anggota, OS/arsitektur, versi JDK, perintah yang dijalankan, dan hasilnya. Jangan mencatat OS yang belum benar-benar dicoba sebagai lulus.
+Verifikasi teknis pada Linux x64, OpenJDK 21.0.13.1: build, unit test, startup Main, dan alur GUI otomatis lulus. Belum mewakili verifikasi setiap anggota. Peran komponen dijelaskan pada README/laporan; pemahaman anggota belum dikonfirmasi.
+
+Lihat [catatan verifikasi](../verifikasi.md) untuk hasil dan batas pemeriksaan.
 
 ## Batas tiket
 
