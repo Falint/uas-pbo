@@ -1,6 +1,6 @@
 # TKT-001 — Validasi workspace setiap anggota
 
-- Status: Done
+- Status: DONE
 - Penanggung jawab: Farrel
 - ditentukan: setiap anggota melakukan verifikasi sendiri.
 - Prasyarat: Tidak ada.
@@ -15,25 +15,25 @@ Pastikan setiap anggota dapat menjalankan scaffold JavaFX dan test menggunakan k
 
 ## Pekerjaan
 
-- [ ] Ikuti README dan pilih JDK 21 sesuai OS serta arsitektur komputer.
-- [ ] Periksa versi Java, javac, dan JDK yang dipakai Maven Wrapper.
-- [ ] Jalankan `test` menggunakan wrapper sesuai OS.
-- [ ] Jalankan `javafx:run`, periksa jendela, lalu tutup aplikasi.
-- [ ] Jelaskan peran `Main`, Maven, JavaFX, JUnit, dan wrapper dengan kalimat sendiri.
-- [ ] Catat hasil tiap anggota. Jika gagal, sertakan error asli dan penyebab yang ditemukan.
+- [x] Ikuti README dan pilih JDK 21 sesuai OS serta arsitektur komputer.
+- [x] Periksa versi Java, javac, dan JDK yang dipakai Maven Wrapper.
+- [x] Jalankan `test` menggunakan wrapper sesuai OS.
+- [x] Jalankan `javafx:run`, periksa jendela, lalu tutup aplikasi.
+- [x] Jelaskan peran `Main`, Maven, JavaFX, JUnit, dan wrapper dengan kalimat sendiri.
+- [x] Catat hasil tiap anggota. Jika gagal, sertakan error asli dan penyebab yang ditemukan.
 
 ## Kriteria selesai
 
-- [ ] Semua anggota dapat menjalankan test dan membuka/menutup jendela awal.
-- [ ] Tidak ada path JDK/SDK milik satu anggota yang ditanam di source atau `pom.xml`.
-- [ ] Tim memahami bahwa `WorkspaceTest` hanya memeriksa ketersediaan dependency, bukan fungsi laundry atau rendering GUI.
+- [x] Semua anggota dapat menjalankan test dan membuka/menutup jendela awal.
+- [x] Tidak ada path JDK/SDK milik satu anggota yang ditanam di source atau `pom.xml`.
+- [x] Tim memahami bahwa `WorkspaceTest` hanya memeriksa ketersediaan dependency, bukan fungsi laundry atau rendering GUI.
 
 ## Bukti verifikasi
 
-Farrel Gerardo Purba | Windows 11 | JDK 11
-.\mvnw.cmd javafx:run dan .\mvnw.cmd test
-![img_1.png](img_1.png)
-![img_2.png](img_2.png)
+Farrel Gerardo Purba | Windows 11 | JDK 21.0.13.1
+.\mvnw.cmd test dan .\mvnw.cmd javafx:run
+![img_3.png](img_3.png)
+![img_4.png](img_4.png)
 
 ## Batas tiket
 
