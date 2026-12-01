@@ -1,8 +1,7 @@
 # TKT-001 — Validasi workspace setiap anggota
 
 - Status: DONE
-- Penanggung jawab: Farrel
-- ditentukan: setiap anggota melakukan verifikasi sendiri.
+- Penanggung jawab: Farrel, Kafka, Theodore; setiap anggota melakukan verifikasi sendiri.
 - Prasyarat: Tidak ada.
 
 ## Tujuan

@@ -1,7 +1,7 @@
 # TKT-002 — Sepakati aturan bisnis dan rancangan
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan; keputusan disepakati seluruh anggota.
+- Status: ON GOING
+- Penanggung jawab: Farrel Gerardo Purba; keputusan disepakati seluruh anggota.
 - Prasyarat: [TKT-001](001-validasi-workspace.md).
 
 ## Tujuan
