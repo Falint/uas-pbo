@@ -1,7 +1,8 @@
 # TKT-001 — Validasi workspace setiap anggota
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan; setiap anggota melakukan verifikasi sendiri.
+- Status: Done
+- Penanggung jawab: Farrel
+- ditentukan: setiap anggota melakukan verifikasi sendiri.
 - Prasyarat: Tidak ada.
 
 ## Tujuan
@@ -29,7 +30,10 @@ Pastikan setiap anggota dapat menjalankan scaffold JavaFX dan test menggunakan k
 
 ## Bukti verifikasi
 
-Belum diisi. Catat nama anggota, OS/arsitektur, versi JDK, perintah yang dijalankan, dan hasilnya. Jangan mencatat OS yang belum benar-benar dicoba sebagai lulus.
+Farrel Gerardo Purba | Windows 11 | JDK 11
+.\mvnw.cmd javafx:run dan .\mvnw.cmd test
+![img_1.png](img_1.png)
+![img_2.png](img_2.png)
 
 ## Batas tiket
 
