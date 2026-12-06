@@ -1,3 +1,4 @@
+// Package test sama dengan class aplikasi yang diperiksa.
 package id.ac.laundry.service;
 
 import id.ac.laundry.model.*;
@@ -9,86 +10,134 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Class ini mengumpulkan pengujian; assertion gagal jika perilaku tidak sesuai harapan.
 class PengelolaLaundryTest {
+    // private membatasi akses dari luar; final melarang penggantian nilai field setelah diinisialisasi.
     private final Memori penyimpanan = new Memori();
 
+    // JUnit menjalankan method berikut sebagai satu skenario pengujian.
     @Test
     void pelangganDanPencarianMenggunakanDataBersama() throws IOException {
-        PengelolaLaundry app = new PengelolaLaundry(penyimpanan);
-        var ayu = app.tambahPelanggan("Ayu", "081234567890");
-        app.tambahPelanggan("Bima", "089876543210");
-        assertEquals(2, app.cariPelanggan(" ").size());
-        assertSame(ayu, app.cariPelanggan("AYU").getFirst());
-        assertSame(ayu, app.cariPelanggan("081234").getFirst());
-        assertTrue(app.cariPelanggan("Tidak ada").isEmpty());
-        assertThrows(UnsupportedOperationException.class, () -> app.cariPelanggan("").clear());
-        assertNotEquals(ayu.getId(), app.cariPelanggan("Bima").getFirst().getId());
+        PengelolaLaundry pengelola = new PengelolaLaundry(penyimpanan);
+        Pelanggan ayu = pengelola.tambahPelanggan("Ayu", "081234567890");
+        pengelola.tambahPelanggan("Bima", "089876543210");
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(2, pengelola.cariPelanggan(" ").size());
+        // Pastikan kedua referensi menunjuk objek yang sama, bukan hanya data yang mirip.
+        assertSame(ayu, pengelola.cariPelanggan("AYU").getFirst());
+        // Pastikan kedua referensi menunjuk objek yang sama, bukan hanya data yang mirip.
+        assertSame(ayu, pengelola.cariPelanggan("081234").getFirst());
+        // Skenario hanya lulus bila kondisi berikut bernilai true.
+        assertTrue(pengelola.cariPelanggan("Tidak ada").isEmpty());
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
+        assertThrows(UnsupportedOperationException.class, () -> pengelola.cariPelanggan("").clear());
+        // Pastikan nilainya berbeda; ID pelanggan yang berlainan tidak boleh sama.
+        assertNotEquals(ayu.getId(), pengelola.cariPelanggan("Bima").getFirst().getId());
     }
 
+    // JUnit menjalankan method berikut sebagai satu skenario pengujian.
     @Test
     void alurPesananDanPencarianSampaiSelesai() throws IOException {
-        PengelolaLaundry app = new PengelolaLaundry(penyimpanan);
-        var orang = app.tambahPelanggan("Ayu", "081234567890");
-        var order = app.buatPesanan(orang.getId(), List.of(new ItemPesanan(app.getLayanan().getFirst(), BigDecimal.TWO)));
-        assertSame(orang, order.getPelanggan());
-        assertEquals(14_000, order.getTotal());
-        assertEquals(1, app.cariPesanan("ayu").size());
-        assertEquals(1, app.cariPesanan(order.getId().toString()).size());
-        assertTrue(app.cariPesanan("tidak ada").isEmpty());
-        app.prosesPesanan(order.getId());
-        app.siapkanPesanan(order.getId());
-        app.bayarPesanan(order.getId(), 14_000);
-        app.selesaikanPesanan(order.getId());
-        assertEquals(StatusPesanan.SELESAI, app.cariPesanan("").getFirst().getStatus());
-        assertThrows(IllegalArgumentException.class, () -> app.prosesPesanan(UUID.randomUUID()));
+        PengelolaLaundry pengelola = new PengelolaLaundry(penyimpanan);
+        Pelanggan pelanggan = pengelola.tambahPelanggan("Ayu", "081234567890");
+        // List.of membuat daftar awal yang tidak dapat diubah langsung.
+        PesananLaundry pesanan = pengelola.buatPesanan(pelanggan.getId(), List.of(new ItemPesanan(pengelola.getLayanan().getFirst(), BigDecimal.TWO)));
+        // Pastikan kedua referensi menunjuk objek yang sama, bukan hanya data yang mirip.
+        assertSame(pelanggan, pesanan.getPelanggan());
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(14_000, pesanan.getTotal());
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(1, pengelola.cariPesanan("ayu").size());
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(1, pengelola.cariPesanan(pesanan.getId()).size());
+        // Skenario hanya lulus bila kondisi berikut bernilai true.
+        assertTrue(pengelola.cariPesanan("tidak ada").isEmpty());
+        pengelola.prosesPesanan(pesanan.getId());
+        pengelola.siapkanPesanan(pesanan.getId());
+        pengelola.bayarPesanan(pesanan.getId(), 14_000);
+        pengelola.selesaikanPesanan(pesanan.getId());
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(StatusPesanan.SELESAI, pengelola.cariPesanan("").getFirst().getStatus());
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
+        assertThrows(IllegalArgumentException.class, () -> pengelola.prosesPesanan("CONTOH1"));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
         assertThrows(IllegalArgumentException.class,
-                () -> app.buatPesanan(UUID.randomUUID(), List.of(new ItemPesanan(app.getLayanan().getFirst(), BigDecimal.ONE))));
+                () -> pengelola.buatPesanan("CONTOH1", List.of(new ItemPesanan(pengelola.getLayanan().getFirst(), BigDecimal.ONE))));
     }
 
+    // JUnit menjalankan method berikut sebagai satu skenario pengujian.
     @Test
     void gagalSimpanTidakMengubahDataAktifAtauPembayaran() throws IOException {
-        PengelolaLaundry app = new PengelolaLaundry(penyimpanan);
-        var orang = app.tambahPelanggan("Ayu", "081234567890");
-        var awal = app.buatPesanan(orang.getId(), List.of(new ItemPesanan(app.getLayanan().getFirst(), BigDecimal.ONE)));
+        PengelolaLaundry pengelola = new PengelolaLaundry(penyimpanan);
+        Pelanggan pelanggan = pengelola.tambahPelanggan("Ayu", "081234567890");
+        // List.of membuat daftar awal yang tidak dapat diubah langsung.
+        PesananLaundry awal = pengelola.buatPesanan(pelanggan.getId(), List.of(new ItemPesanan(pengelola.getLayanan().getFirst(), BigDecimal.ONE)));
         penyimpanan.gagal = true;
-        assertThrows(IOException.class, () -> app.tambahPelanggan("Bima", "089876543210"));
-        assertThrows(IOException.class, () -> app.bayarPesanan(awal.getId(), 7_000));
-        assertThrows(IOException.class, () -> app.prosesPesanan(awal.getId()));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
+        assertThrows(IOException.class, () -> pengelola.tambahPelanggan("Bima", "089876543210"));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
+        assertThrows(IOException.class, () -> pengelola.bayarPesanan(awal.getId(), 7_000));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
+        assertThrows(IOException.class, () -> pengelola.prosesPesanan(awal.getId()));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
         assertThrows(IOException.class,
-                () -> app.buatPesanan(orang.getId(), awal.getItems()));
-        assertEquals(1, app.cariPelanggan("").size());
-        assertEquals(1, app.cariPesanan("").size());
-        assertSame(awal, app.cariPesanan("").getFirst());
-        assertTrue(awal.getPembayaran().isEmpty());
+                () -> pengelola.buatPesanan(pelanggan.getId(), awal.getItems()));
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(1, pengelola.cariPelanggan("").size());
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(1, pengelola.cariPesanan("").size());
+        // Pastikan kedua referensi menunjuk objek yang sama, bukan hanya data yang mirip.
+        assertSame(awal, pengelola.cariPesanan("").getFirst());
+        assertFalse(awal.isLunas());
         penyimpanan.gagal = false;
-        assertEquals(StatusPesanan.DIPROSES, app.prosesPesanan(awal.getId()).getStatus());
+        // Argumen pertama adalah hasil yang diharapkan; argumen kedua adalah hasil yang diperiksa.
+        assertEquals(StatusPesanan.DIPROSES, pengelola.prosesPesanan(awal.getId()).getStatus());
     }
 
+    // JUnit menjalankan method berikut sebagai satu skenario pengujian.
     @Test
     void idDuplikatDanReferensiTidakSahDitolakSaatMuat() {
-        Pelanggan orang = new Pelanggan(UUID.randomUUID(), "Ayu", "081234567890");
-        penyimpanan.data = new DataLaundry(List.of(orang, orang), List.of());
+        Pelanggan pelanggan = new Pelanggan("CONTOH1", "Ayu", "081234567890");
+        // List.of membuat daftar awal yang tidak dapat diubah langsung.
+        penyimpanan.data = new DataLaundry(List.of(pelanggan, pelanggan), List.of());
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
         assertThrows(IOException.class, () -> new PengelolaLaundry(penyimpanan));
-        var order = new PesananLaundry(UUID.randomUUID(), orang, List.of(
+        // List.of membuat daftar awal yang tidak dapat diubah langsung.
+        PesananLaundry pesanan = new PesananLaundry("CONTOH1", pelanggan, List.of(
                 new ItemPesanan(new LayananKiloan("Cuci", 7_000), BigDecimal.ONE)), Instant.now());
-        penyimpanan.data = new DataLaundry(List.of(), List.of(order));
+        // List.of membuat daftar awal yang tidak dapat diubah langsung.
+        penyimpanan.data = new DataLaundry(List.of(), List.of(pesanan));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
         assertThrows(IOException.class, () -> new PengelolaLaundry(penyimpanan));
-        penyimpanan.data = new DataLaundry(List.of(orang), List.of(order, order));
+        // List.of membuat daftar awal yang tidak dapat diubah langsung.
+        penyimpanan.data = new DataLaundry(List.of(pelanggan), List.of(pesanan, pesanan));
+        // assertThrows memastikan tindakan pada lambda benar-benar ditolak dengan jenis exception tersebut.
         assertThrows(IOException.class, () -> new PengelolaLaundry(penyimpanan));
     }
 
     private static final class Memori implements PenyimpananLaundry {
         private DataLaundry data = DataLaundry.kosong();
         private boolean gagal;
-        @Override public DataLaundry muat() { return data; }
-        @Override public void simpan(DataLaundry baru) throws IOException {
-            if (gagal) { throw new IOException("Simulasi disk gagal."); }
+        // Anotasi ini memastikan method berikut mengganti method dari class induk atau interface.
+        @Override
+        public DataLaundry muat() {
+            // Kembalikan nilai ini kepada kode yang memanggil method.
+            return data;
+        }
+        // Anotasi ini memastikan method berikut mengganti method dari class induk atau interface.
+        @Override
+        public void simpan(DataLaundry baru) throws IOException {
+            if (gagal) {
+                // Hentikan operasi dengan pesan yang dapat diteruskan ke pemanggil atau ditampilkan GUI.
+                throw new IOException("Simulasi disk gagal.");
+            }
             data = baru;
         }
-        @Override public void close() {}
+        // Anotasi ini memastikan method berikut mengganti method dari class induk atau interface.
+        @Override
+        public void close() {}
     }
 }

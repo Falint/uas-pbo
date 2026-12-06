@@ -121,3 +121,13 @@ Data contoh tersedia pada [docs/data-demo.json](docs/data-demo.json). Untuk demo
 - [JavaFX dengan Maven](https://openjfx.io/openjfx-docs/maven)
 - [Apache Maven Wrapper](https://maven.apache.org/tools/wrapper/)
 - [JUnit 5 User Guide](https://docs.junit.org/5.14.2/user-guide/)
+
+
+ID memakai `String`: `PLG1`, `PES1`, dan `BYR1`. Pengelola mencari nomor yang belum
+dipakai dari data tersimpan. ID lama tetap dibaca sebagai teks, tanpa mengubah relasi pesanan.
+
+Mulai belajar dari `Pelanggan`: field, constructor, `if`, perulangan, dan getter.
+Class ini tidak membutuhkan import atau `@Override`. Setter tidak disediakan karena
+perubahan pelanggan belum menjadi fitur aplikasi. Setelah itu baca `LayananLaundry`
+dan turunannya: `@Override` menandai method turunan yang mengisi aturan milik induknya.
+JavaFX dan penyimpanan file dipelajari terakhir karena membutuhkan konsep tambahan.

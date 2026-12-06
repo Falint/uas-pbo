@@ -2,14 +2,18 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Versi format pom.xml milik Maven, bukan versi Java. -->
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Identitas proyek. groupId mengelompokkan proyek; artifactId menjadi nama hasil build. -->
     <groupId>id.ac.laundry</groupId>
     <artifactId>manajemen-laundry</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>Manajemen Laundry</name>
 
+    <!-- Nilai yang dipakai ulang. Sintaks ${nama} membaca property tersebut. -->
     <properties>
+        <!-- Source dikompilasi untuk Java 21. -->
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -18,6 +22,7 @@
         <laundry.data.dir>${user.home}/.manajemen-laundry</laundry.data.dir>
     </properties>
 
+    <!-- Library yang diunduh Maven agar tidak perlu menyalin file JAR secara manual. -->
     <dependencies>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -30,6 +35,7 @@
             <version>${javafx.version}</version>
         </dependency>
         <dependency>
+            <!-- JUnit menjalankan test; scope test membuat library ini hanya dipakai saat pengujian. -->
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
@@ -37,23 +43,28 @@
         </dependency>
     </dependencies>
 
+    <!-- Plugin mengatur langkah kerja Maven, berbeda dari dependency aplikasi. -->
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <!-- Compiler mengubah source .java menjadi bytecode .class. -->
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.1</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <!-- Surefire mencari dan menjalankan class test JUnit. -->
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
             </plugin>
             <plugin>
                 <groupId>org.openjfx</groupId>
+                <!-- Plugin ini menyediakan perintah javafx:run. -->
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
+                    <!-- Nama lengkap class entry point, termasuk package-nya. -->
                     <mainClass>id.ac.laundry.Main</mainClass>
                     <options>
                         <option>-Dlaundry.data.dir=${laundry.data.dir}</option>

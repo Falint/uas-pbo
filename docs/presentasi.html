@@ -118,7 +118,7 @@ this.subtotal = layanan.hitungBiaya(jumlah);</code></pre>
       <figure><img src="gambar/pesanan-baru.png" alt="Pesanan kiloan dan selimut senilai Rp48.750"><figcaption>Pesanan baru</figcaption></figure>
       <figure><img src="gambar/daftar-pesanan.png" alt="Daftar dan detail pesanan selesai serta lunas"><figcaption>Daftar/detail pesanan</figcaption></figure>
     </div>
-    <p>Handler memanggil model/service. JavaFX Task menjalankan I/O di background; tindakan dinonaktifkan selama simpan.</p>
+    <p>Handler memakai try/catch dan memanggil model/service langsung. Pesan sukses muncul sesudah simpan berhasil. Akses file sinkron membuat alur mudah dipelajari, tetapi dapat menahan GUI pada disk lambat.</p>
   </section>
   <section class="slide" aria-label="Penyimpanan">
     <h2>Data lama dilindungi ketika operasi gagal</h2>

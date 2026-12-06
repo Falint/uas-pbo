@@ -1,3 +1,4 @@
+/* Aturan dasar diwarisi komponen JavaFX. Properti -fx- adalah properti CSS khusus JavaFX. */
 .root {
     -fx-font-family: "System";
     -fx-font-size: 14px;
@@ -10,27 +11,114 @@
     -fx-focus-color: #5bafe5;
     -fx-faint-focus-color: transparent;
 }
-.header { -fx-background-color: #1c293b; -fx-border-color: transparent transparent #33455b transparent; }
-.brand { -fx-font-size: 24px; -fx-font-weight: bold; }
-.heading { -fx-font-size: 21px; -fx-font-weight: bold; }
-.muted, .table-view .placeholder .label { -fx-text-fill: #9fb0c4; }
-.button, .toggle-button { -fx-padding: 9px 14px; -fx-cursor: hand; -fx-background-radius: 6px; }
-.button.primary, .toggle-button:selected { -fx-background-color: #5bafe5; -fx-text-fill: #111b2a; -fx-font-weight: bold; }
-.button:hover, .toggle-button:hover { -fx-opacity: 0.88; }
-.button:focused, .toggle-button:focused { -fx-border-color: #eef4fa; -fx-border-radius: 6px; }
-.text-field, .combo-box { -fx-padding: 8px; -fx-background-radius: 5px; }
-.text-field { -fx-prompt-text-fill: #9fb0c4; }
-.table-view { -fx-border-color: #33455b; -fx-background-insets: 0; }
-.table-view .column-header { -fx-padding: 8px 0; }
-.table-row-cell { -fx-cell-size: 38px; }
-.table-row-cell:selected { -fx-background-color: #315577; }
-.table-row-cell:selected .text { -fx-fill: #eef4fa; }
-.text-area .content { -fx-background-color: #1c293b; }
-.text-area { -fx-font-size: 13px; }
-.split-pane { -fx-padding: 0; -fx-background-color: transparent; }
-.split-pane-divider { -fx-background-color: #33455b; -fx-padding: 2px; }
-.status-bar { -fx-text-fill: #9fb0c4; }
-.total { -fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #5bafe5; }
-.dialog-pane { -fx-background-color: #1c293b; }
-.dialog-pane .header-panel { -fx-background-color: #111b2a; }
-.dialog-pane > .content.label { -fx-wrap-text: true; -fx-pref-width: 500px; }
+/* Nama seperti .header mengacu pada getStyleClass().add("header") di kode Java. */
+.header {
+    -fx-background-color: #1c293b;
+    -fx-border-color: transparent transparent #33455b transparent;
+}
+/* Judul aplikasi. */
+.brand {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+/* Judul masing-masing layar. */
+.heading {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+/* Warna teks pendukung dan pesan tabel kosong. */
+.muted, .table-view .placeholder .label {
+    -fx-text-fill: #9fb0c4;
+}
+/* Jarak isi, bentuk sudut, dan cursor tombol. */
+.button, .toggle-button {
+    -fx-padding: 9px 14px;
+    -fx-cursor: hand;
+    -fx-background-radius: 6px;
+}
+/* Tombol utama dan navigasi yang sedang dipilih. */
+.button.primary, .toggle-button:selected {
+    -fx-background-color: #5bafe5;
+    -fx-text-fill: #111b2a;
+    -fx-font-weight: bold;
+}
+/* :hover berlaku ketika pointer berada di atas tombol. */
+.button:hover, .toggle-button:hover {
+    -fx-opacity: 0.88;
+}
+/* :focused memberi tanda saat tombol mendapat fokus keyboard. */
+.button:focused, .toggle-button:focused {
+    -fx-border-color: #eef4fa;
+    -fx-border-radius: 6px;
+}
+/* Tampilan input teks dan pilihan layanan/pelanggan. */
+.text-field, .combo-box {
+    -fx-padding: 8px;
+    -fx-background-radius: 5px;
+}
+/* Warna contoh teks pada input yang masih kosong. */
+.text-field {
+    -fx-prompt-text-fill: #9fb0c4;
+}
+/* Bingkai tabel. */
+.table-view {
+    -fx-border-color: #33455b;
+    -fx-background-insets: 0;
+}
+/* Jarak isi judul kolom tabel. */
+.table-view .column-header {
+    -fx-padding: 8px 0;
+}
+/* Tinggi setiap baris tabel. */
+.table-row-cell {
+    -fx-cell-size: 38px;
+}
+/* Latar baris yang sedang dipilih. */
+.table-row-cell:selected {
+    -fx-background-color: #315577;
+}
+/* Warna teks pada baris terpilih. */
+.table-row-cell:selected .text {
+    -fx-fill: #eef4fa;
+}
+/* Latar area rincian pesanan. */
+.text-area .content {
+    -fx-background-color: #1c293b;
+}
+/* Ukuran teks rincian pesanan. */
+.text-area {
+    -fx-font-size: 13px;
+}
+/* Wadah tabel dan rincian yang dipisahkan pembatas. */
+.split-pane {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+/* Garis pembatas yang dapat digeser pengguna. */
+.split-pane-divider {
+    -fx-background-color: #33455b;
+    -fx-padding: 2px;
+}
+/* Pesan hasil tindakan di bagian bawah aplikasi. */
+.status-bar {
+    -fx-text-fill: #9fb0c4;
+}
+/* Nominal total dibuat lebih besar agar mudah ditemukan. */
+.total {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5bafe5;
+}
+/* Latar dialog error dan konfirmasi. */
+.dialog-pane {
+    -fx-background-color: #1c293b;
+}
+/* Latar judul dialog. */
+.dialog-pane .header-panel {
+    -fx-background-color: #111b2a;
+}
+/* Pesan dialog panjang boleh berpindah baris. */
+.dialog-pane > .content.label {
+    -fx-wrap-text: true;
+    -fx-pref-width: 500px;
+}

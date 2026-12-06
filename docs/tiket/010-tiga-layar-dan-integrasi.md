@@ -42,3 +42,5 @@ Lihat [catatan verifikasi](../verifikasi.md) untuk hasil dan batas pemeriksaan.
 Tidak menambah dashboard, animasi dekoratif, framework navigasi, atau redesain menyeluruh sebelum alur wajib stabil.
 
 Berikutnya: [TKT-011](011-verifikasi-lintas-os.md). Kembali ke [peta tiket](README.md).
+
+Catatan refactor pembelajaran: handler kini sinkron tanpa Task. Tombol simpan mengikuti kondisi keranjang/pelanggan; draft baru dibersihkan setelah penyimpanan berhasil. Bukti lama di atas bersifat historis; hasil versi terbaru dicatat di `docs/verifikasi.md`.
