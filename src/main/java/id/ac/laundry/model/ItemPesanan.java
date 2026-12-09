@@ -6,13 +6,13 @@ public final class ItemPesanan {
   private final double jumlah;
   private final long subtotal;
 
-  public ItemPesanan(LayananLaundry layanan, double jumlah, long subtotal) {
+  public ItemPesanan(LayananLaundry layanan, double jumlah) {
     if (layanan == null) {
       throw new IllegalArgumentException("Layanan Wajib Dipilih!");
     }
     this.layanan = layanan;
     this.jumlah = jumlah;
-    this.subtotal = subtotal;
+    this.subtotal = layanan.hitungBiaya(jumlah);
   }
 
   public LayananLaundry getLayanan() {
