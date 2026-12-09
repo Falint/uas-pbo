@@ -1,7 +1,7 @@
 # TKT-009 — Simpan data lokal melalui interface
 
-- Status: TODO
-- Penanggung jawab: Belum ditentukan.
+- Status: DOING
+- Penanggung jawab: Farrel Gerardo Purba
 - Prasyarat: [TKT-008](008-status-dan-pembayaran.md).
 
 ## Tujuan
